@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Warehouse sim — RFID + WMS task board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <div class="eyebrow">Central management · multi-site</div>
+        <h1>RFID clock-in + dummy WMS</h1>
+        <p class="sub">
+          Software-simulated NFC signals to site controllers, with observability across UK and PL
+          warehouses and a task board synthesised from inbound, e-commerce, and wholesale WMS actions.
+          Acme Retail holds both UK and PL contracts.
+        </p>
+      </div>
+      <div class="controls">
+        <button class="primary" id="btn-tick">Run sim tick</button>
+        <button id="btn-refresh">Refresh</button>
+        <button id="btn-reset">Reset seed</button>
+      </div>
+    </header>
+
+    <section class="metrics" id="metrics"></section>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-panel="overview">Overview</button>
+      <button class="tab" data-panel="board">Task board</button>
+      <button class="tab" data-panel="contracts">Customers & contracts</button>
+      <button class="tab" data-panel="rfid">RFID simulator</button>
+      <button class="tab" data-panel="logs">Observability</button>
+    </nav>
+
+    <section class="panel active" id="panel-overview">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Sites</h3>
+          <div id="sites"></div>
+        </div>
+        <div class="card">
+          <h3>Workers on floor</h3>
+          <div id="presence"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 14px">
+        <h3>Channel × status</h3>
+        <div id="channel-breakdown"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-board">
+      <div class="filters">
+        <select id="filter-site">
+          <option value="">All sites</option>
+        </select>
+        <select id="filter-channel">
+          <option value="">All channels</option>
+          <option value="inbound">Inbound</option>
+          <option value="ecommerce">E-commerce</option>
+          <option value="wholesale">Wholesale</option>
+        </select>
+        <select id="filter-customer">
+          <option value="">All customers</option>
+        </select>
+      </div>
+      <div class="board" id="board"></div>
+    </section>
+
+    <section class="panel" id="panel-contracts">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Acme UK + PL contracts</h3>
+          <p class="sub" style="margin-bottom: 12px">
+            Same customer entity, separate country contracts, currencies, and SLAs — tasks route to
+            matching country sites.
+          </p>
+          <div id="acme-contracts"></div>
+        </div>
+        <div class="card">
+          <h3>All contracts</h3>
+          <div id="all-contracts"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 14px">
+        <h3>Inventory snapshot</h3>
+        <div style="overflow: auto">
+          <table class="table" id="inventory-table">
+            <thead>
+              <tr>
+                <th>Site</th>
+                <th>SKU</th>
+                <th>Name</th>
+                <th>On hand</th>
+                <th>Reserved</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-rfid">
+      <div class="grid-2">
+        <div class="card sim-box">
+          <h3>Inject controller signal</h3>
+          <p class="sub">
+            Emulates an NFC UID presentation at a desk terminal when the hardware kit is not
+            connected.
+          </p>
+          <label>
+            Terminal
+            <select id="sim-terminal"></select>
+          </label>
+          <label>
+            Worker / UID
+            <select id="sim-uid"></select>
+          </label>
+          <button class="primary" id="btn-inject">Send RFID signal</button>
+          <pre class="mono" id="sim-result" style="white-space: pre-wrap"></pre>
+        </div>
+        <div class="card">
+          <h3>Recent clock events</h3>
+          <div class="log" id="clock-events"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-logs">
+      <div class="card">
+        <h3>Central observability stream</h3>
+        <div class="log" id="obs-log"></div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Local SQLite central store · simulated RFID source of truth until hardware is wired · API on
+      same origin under <span class="mono">/api/*</span>
+    </p>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
