@@ -2,14 +2,31 @@
 
 **Verified:** 5 December 2026 (Europe/London)  
 **Target setup:** 30-pin ELEGOO ESP32 (3.3V GPIO) + M5Stack Unit RFID2 (WS1850S, I2C `0x28`, HY2.0-4P) + NTAG203 ISO/IEC 14443 Type A tags  
-**Also available:** Raspberry Pi Pico, Raspberry Pi 4  
 
 Stock and GBP prices were checked on live product pages. Prefer The Pi Hut / specialist UK NFC sellers for returnable maker stock. Re-check stock before ordering—several items had low remaining units.
+
+## Already on hand (from your photos + stated kit)
+
+| Item | Role in clock-in terminal | Notes |
+| --- | --- | --- |
+| 30-pin ELEGOO ESP32 | Primary MCU (stated) | 3.3V GPIO logic |
+| M5Stack Unit RFID2 (WS1850S) + HY2.0-4P | Tag reader (stated) | I2C `0x28`; needs Grove→Dupont to mate with bare ESP32 pins |
+| NTAG203 tags (7-byte UID) | Existing worker credentials (stated) | Need more for multi-worker tests |
+| Adafruit **MatrixPortal S3** (ESP32-S3) | High-visibility desk display host | USB-C; onboard HUB75; STEMMA QT/I2C available for RFID2 with adapter |
+| Waveshare **P2.5 64×64** RGB matrix (`P2.5-2020-32S-64X64-S2`) | Large status panel | HUB75 JIN/JOUT; 5V power hungry — use MatrixPortal power path, not ESP32 GPIO pins for panel VCC |
+| **8×32** LED dot matrix (+ F–F Dupont lead in bag) | Compact scrolling status strip | Typically MAX7219 SPI; good low-power desk readout vs RGB panel |
+| **PIR** motion sensor (Fresnel dome, in anti-static bag) | Wake / approach detect | Saves display power; check 3.3V vs 5V module before wiring to ESP32 GPIO |
+| Raspberry Pi **Pico H** on breadboard | Alternate MCU / UI mock | Pre-soldered headers; green + red tactile buttons + indicator already wired (solderless) |
+| Raspberry Pi **4** | Optional host / PN532 HAT path (stated) | Use with Waveshare PN532 HAT from Option B/C if desired |
+| ELEGOO **male–male** jumper box | Breadboard wiring | Enough for Pico UI and general Dupont work |
+| Rainbow **female–female** jumper pack | Module-to-header links | Useful once Grove→Dupont gives you Dupont ends |
+
+**Implication:** do **not** buy another OLED for Option C unless you specifically want a tiny status screen. Prefer MatrixPortal S3 + 64×64 for “wall/desk glanceable” feedback, or the 8×32 strip for a low-power Pico/ESP32 desk unit. The main purchase gap remains **multi-worker tags** + **Grove/HY2.0→Dupont** for RFID2.
 
 ## Hardware rules (apply to every option)
 
 1. **Solderless only** — items that need header soldering or cable modification are flagged.
-2. **3.3V logic** — never feed 5V into ESP32 GPIO. RFID2 and recommended modules run at 3.3V logic on I2C/SPI as noted.
+2. **3.3V logic** — never feed 5V into ESP32 / MatrixPortal S3 / Pico GPIO. RFID2 runs at 3.3V. RGB panel **power** is 5V on its own terminals — that is supply power, not logic into MCU pins.
 3. **RF keep-out** — keep metal clear of reader coils and tags (including metal keyrings against the coil face).
 4. **UID strategy** — for clock-in, prefer reading the permanent UID. NTAG203/213/215 use 7-byte UIDs; MIFARE Classic S50 often uses 4-byte UIDs. Treat chip families as distinct worker identity formats in firmware.
 
@@ -17,7 +34,7 @@ Stock and GBP prices were checked on live product pages. Prefer The Pi Hut / spe
 
 ## Option A — Expand Existing RFID2 Setup (recommended first buy)
 
-Stay on the working RFID2 + ESP32 path. Add multi-worker tags/fobs and solderless Grove/HY2.0-to-Dupont leads so the Unit plugs cleanly onto the 30-pin ESP32 without soldering.
+Stay on the working RFID2 path. You already have M–M and F–F Dupont packs, so prioritise a **Grove/HY2.0→Dupont** adapter plus multi-worker tags. Wire RFID2 to the ELEGOO ESP32 **or** to MatrixPortal S3 STEMMA QT / I2C (with the same Grove→Dupont or a STEMMA QT–Grove cable if preferred).
 
 ### Bill of materials
 
@@ -26,7 +43,7 @@ Stay on the working RFID2 + ESP32 path. Add multi-worker tags/fobs and solderles
 | M5Stack Grove2Dupont Conversion Cable 20cm (5 pairs) | The Pi Hut | £4.10 | **In stock** | [Product](https://thepihut.com/products/m5stack-grove2dupont-conversion-cable-20cm-10-cables-5-pairs) | HY2.0-4P male → Dupont male/female. Best fit for RFID2 ↔ ESP32 header pins. Fully solderless. |
 | Grove Female Jumper → Grove 4-pin (5 pack) | The Pi Hut | £3.20 | **Only 4 left** | [Product](https://thepihut.com/products/grove-4-pin-female-jumper-to-grove-4-pin-conversion-cables-5-pack) | Alternative if ESP32 pins are male headers; female Dupont end seats on pins. |
 | Grove Male Jumper → Grove (5 pack) | The Pi Hut | £1.80 | **In stock** | [Product](https://thepihut.com/products/grove-4-pin-male-jumper-to-grove-4-pin-conversion-cable-5-pcs-per-pack) | For breadboard or female sockets. |
-| RPi Jumper Wires 10pk Male/Female 150mm | The Pi Hut | £1.50 | **In stock** | [Product](https://thepihut.com/products/rpi-jumper-wires-10pk-male-female-150mm) | Spares for OLED / I2C breakouts. |
+| RPi Jumper Wires 10pk Male/Female 150mm | The Pi Hut | £1.50 | **In stock** | [Product](https://thepihut.com/products/rpi-jumper-wires-10pk-male-female-150mm) | Optional — you already have ELEGOO M–M and rainbow F–F packs. |
 | NTAG203 Clear Keychain Fob | The Pi Hut | £2.90 | **Only 5 left** | [Product](https://thepihut.com/products/ntag203-13-56mhz-rfid-nfc-clear-keychain-fob) | Same family as existing NTAG203; 7-byte UID; ~144 B EEPROM. Ideal “worker fob”. |
 | NTAG203 Card | The Pi Hut | £2.90 | **Only 8 left** | [Product](https://thepihut.com/products/13-56mhz-rfid-nfc-card-ntag203-chip) | Credit-card form factor for desk testing. |
 | Micro NFC Transponder (NTAG213, listed as NTAG203) | The Pi Hut | £2.90 | **Only 14 left** | [Product](https://thepihut.com/products/micro-nfc-rfid-transponder-ntag203-13-56mhz) | Tiny antenna—hold hard against coil. Useful as a 5th “edge case” worker tag. |
@@ -41,20 +58,20 @@ Stay on the working RFID2 + ESP32 path. Add multi-worker tags/fobs and solderles
 | Qty | Item | Est. |
 | ---: | --- | ---: |
 | 1 | Grove2Dupont 20cm (5 pairs) | £4.10 |
-| 1 | Male/Female jumper 10pk | £1.50 |
-| 3 | NTAG203 Clear Keychain Fob (or ZipNFC NTAG213 ×5–10 for cheaper scale) | £8.70 (or ~£2.70–£5.40 via ZipNFC) |
-| 2 | NTAG203 Card **or** KSEC NTAG215 Card ×2 | £5.80 / £3.98 |
+| 3–5 | ZipNFC NTAG213 fobs **or** 3× Pi Hut NTAG203 fobs | ~£1.60–£8.70 |
+| 2 | NTAG203 / NTAG215 cards | ~£4–£6 |
 | **Optional bulk** | PAC 10× NTAG215 keyfobs | £9.99 |
+| Skip | Extra Dupont packs | Already on hand |
 
-**Indicative total (lean cart):** ~£15–£25  
-**Indicative total (with 10-pack fobs):** ~£25–£35
+**Indicative total (lean cart):** ~£10–£20  
+**Indicative total (with 10-pack fobs):** ~£20–£30
 
 ### Wiring / compatibility notes
 
-- RFID2 already ships with an HY2.0-4P cable. Use **Grove2Dupont female Dupont ends** onto ESP32 male pins (or male Dupont into female headers / breadboard).
-- Typical Grove/M5Stack I2C colouring: **yellow SCL, white SDA, red 3.3V, black GND**. Confirm against your ELEGOO ESP32 pinout (usually GPIO 22 = SCL, GPIO 21 = SDA).
+- RFID2 already ships with an HY2.0-4P cable. Use **Grove2Dupont female Dupont ends** onto ESP32 / Pico male pins (or male Dupont into female headers / breadboard).
+- Typical Grove/M5Stack I2C colouring: **yellow SCL, white SDA, red 3.3V, black GND**. Confirm against your ELEGOO ESP32 pinout (usually GPIO 22 = SCL, GPIO 21 = SDA). On MatrixPortal S3, prefer STEMMA QT I2C + adapter if available.
 - Power RFID2 from **3.3V only**.
-- Keep the Unit coil away from the ESP32 USB metal shell and large ground pours for stable reads (<20 mm range).
+- Keep the Unit coil away from USB metal shells, the 64×64 frame, and large ground pours for stable reads (<20 mm range).
 
 ---
 
@@ -99,32 +116,34 @@ Primary recommendation: buy a **second M5Stack RFID2**—same I2C address, same 
 
 ---
 
-## Option C — Desk Terminal Add-Ons (display + optional Pi reader path)
+## Option C — Desk Terminal Add-Ons (use what you have first)
 
-Add a small I2C OLED for clock-in/out status on the desk unit. Optionally use the Pi 4 + PN532 HAT as a parallel reader host.
+You already have three display paths — **buy nothing for display** unless you want a tiny OLED as a fourth UI.
 
-### Displays (ESP32-friendly)
+### Use on-hand displays
+
+| Path | Hardware you own | Best for | Notes |
+| --- | --- | --- | --- |
+| **C1 — Glanceable RGB** | MatrixPortal S3 + Waveshare P2.5 64×64 | Names / “CLOCKED IN” in colour | Solderless HUB75 ribbon + panel 5V from MatrixPortal. Put RFID2 on MatrixPortal I2C via Grove2Dupont / STEMMA QT adapter. |
+| **C2 — Low-power strip** | 8×32 MAX7219-style matrix + included F–F lead | Scrolling READY / name / DENIED | SPI on ELEGOO ESP32 or Pico; keep logic levels 3.3V-safe (many modules are 5V VCC with 3.3V-tolerant DIN — verify). |
+| **C3 — Button UI mock** | Pico H breadboard + green/red buttons + indicator | Manual clock-in/out alongside RFID | Already solderless; add RFID2 when Grove2Dupont arrives. |
+| **C4 — Presence wake** | PIR module | Wake matrix only when someone approaches | Confirm module VCC/logic (many HC-SR501-style boards are 5V). Level-shift or use 3.3V-safe PIR before ESP32 GPIO. |
+
+### Optional purchases (only if needed)
 
 | Item | Retailer | Price | Stock | Link | Notes |
 | --- | --- | ---: | --- | --- | --- |
-| 0.96" OLED 128×64 (SSD1306, I2C) | The Pi Hut | £4.00 | **In stock** | [Product](https://thepihut.com/products/0-96-oled-display-module-128x64) | **Pins pre-soldered**; breadboard + Dupont. Address typically `0x3C`. Power from **3.3V**. Check pin order silk before wiring. |
-| Gravity: I2C OLED 128×64 | The Pi Hut | £13.70 | **Only 5 left** | [Product](https://thepihut.com/products/gravity-i2c-oled-128x64-display) | Includes Gravity PH2.0 cable. 3.3–5V. Plug-and-play with Gravity/Dupont adapter from Option A. |
-| Fermion 0.96" OLED I2C/SPI | The Pi Hut | £13.80 | **Only 1 left** | [Product](https://thepihut.com/products/fermion-monochrome-0-96-128x64-i2c-spi-oled-display) | **Flag:** includes 2.54 mm header that may need soldering if not pre-fitted. Prefer the £4 pre-soldered OLED for solderless. |
-
-### Desk-terminal companion parts
-
-Reuse Option A cables. Share the ESP32 I2C bus: RFID2 at `0x28` + OLED at `0x3C` (confirm with an I2C scanner).
+| Grove2Dupont (same as A) | The Pi Hut | £4.10 | **In stock** | [Product](https://thepihut.com/products/m5stack-grove2dupont-conversion-cable-20cm-10-cables-5-pairs) | Still the key missing adapter for RFID2 ↔ headers / STEMMA breakout. |
+| 0.96" OLED 128×64 (SSD1306) | The Pi Hut | £4.00 | **In stock** | [Product](https://thepihut.com/products/0-96-oled-display-module-128x64) | **Optional only** — pre-soldered. Skip if MatrixPortal or 8×32 is enough. |
+| Waveshare PN532 HAT | The Pi Hut | £19.40 | **Only 5 left** | [Product](https://thepihut.com/products/nfc-hat-for-raspberry-pi-pn532) | Optional Pi 4 parallel reader; not required for desk UI. |
 
 ### Suggested Option C cart
 
-| Qty | Item | Est. |
-| ---: | --- | ---: |
-| 1 | Pre-soldered 0.96" OLED | £4.00 |
-| 1 | Grove2Dupont (if not already buying A) | £4.10 |
-| Optional | Waveshare PN532 HAT for Pi 4 dual-reader experiments | £19.40 |
-
-**Indicative total (ESP32 desk UI only):** ~£8–£9  
-**With Pi HAT path:** ~£27–£28
+| Path | Buy? | Est. |
+| --- | --- | ---: |
+| **C1 / C2 / C3 with on-hand gear** | Grove2Dupont only (if not in A) | **£0–£4.10** |
+| Optional OLED | Only if you want a fourth UI | +£4.00 |
+| Optional Pi PN532 HAT | Dual-reader experiments | +£19.40 |
 
 ---
 
@@ -146,23 +165,26 @@ Do not rely on these for this order cycle:
 
 ## Recommended purchase path
 
-1. **Start with Option A** — Grove2Dupont + a mixed set of NTAG203/213/215 fobs and cards so you can simulate several workers on the existing RFID2.
-2. **Add Option B1** (£4.50 spare RFID2) if you want a hot-swap reader without rewriting drivers.
-3. **Add Option C’s £4 OLED** when you want on-desk “Clocked IN / OUT” feedback.
-4. Only buy RC522 / generic PN532 pin-header kits if you accept soldering or explicitly order pre-soldered headers.
+1. **Start with Option A** — Grove2Dupont + multi-worker NTAG203/213/215 fobs/cards (you already have Dupont jumpers).
+2. **Wire RFID2 into a display path you already own** — MatrixPortal S3 + 64×64 for colour status, or 8×32 strip / Pico button mock for a quieter desk unit.
+3. **Add Option B1** (£4.50 spare RFID2) only if you want a hot-swap reader.
+4. Skip OLED unless you want a fourth UI. Skip RC522/PN532 pin kits unless you accept soldering or order pre-soldered headers.
 
 ### Quick compatibility matrix
 
-| Part | ESP32 3.3V | Solderless | Drop-in RFID2 firmware | Form |
+| Part | 3.3V MCU safe | Solderless | Drop-in RFID2 firmware | Form |
 | --- | :---: | :---: | :---: | --- |
 | Existing RFID2 | Yes | Yes (HY2.0) | Yes (`0x28`) | Unit |
 | Spare RFID2 | Yes | Yes | Yes | Unit |
+| MatrixPortal S3 + 64×64 | Yes (logic); panel VCC is 5V | Yes (HUB75 ribbon) | Via I2C adapter | Display host |
+| 8×32 LED matrix | Verify module VCC | Yes (F–F lead) | N/A (SPI UI) | Display |
+| Pico H + buttons | Yes | Yes (breadboard) | Via Grove2Dupont | UI mock |
+| PIR | Check 5V vs 3.3V | Bagged module | N/A | Sensor |
 | Gravity PN532 | Yes (0–3.3V logic) | Yes (Gravity cable) | No (`0x48`) | Module |
-| Waveshare PN532 HAT | Via breakout / better on Pi 4 | HAT on Pi | No | HAT |
+| Waveshare PN532 HAT | Better on Pi 4 | HAT on Pi | No | HAT |
 | RC522 kits | Yes (3.3V only) | Usually **no** | No (SPI) | PCB |
 | NTAG203/213/215 tags | N/A (passive) | N/A | Yes (UID read) | Card/fob |
-| MIFARE Classic cards | N/A | N/A | Yes (different UID length) | Card/tag |
-| Pre-soldered SSD1306 OLED | Yes | Yes | N/A (I2C `0x3C`) | Display |
+| Optional SSD1306 OLED | Yes | Yes | N/A (`0x3C`) | Display |
 
 ---
 
