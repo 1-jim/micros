@@ -2,9 +2,9 @@
 
 ## Apps
 
-### CICO stack (Pico buttons → FastAPI → Streamlit)
+### CICO stack (MatrixPortal S3 → FastAPI → Streamlit)
 
-Physical clock-in/out from breadboard buttons, FastAPI backend, Streamlit visuals, Docker Compose for local testing.
+Physical clock-in/out from **MatrixPortal S3** UP/DOWN buttons over Wi-Fi, FastAPI backend, Streamlit visuals, Docker Compose for local testing.
 
 ```bash
 cd cico-stack && docker compose up --build
@@ -12,7 +12,7 @@ cd cico-stack && docker compose up --build
 # UI   http://127.0.0.1:8501
 ```
 
-Thonny deploy walkthrough: [cico-stack/README.md](cico-stack/README.md)
+Thonny / CircuitPython walkthrough: [cico-stack/README.md](cico-stack/README.md)
 
 ### Warehouse sim (software RFID + WMS task board)
 

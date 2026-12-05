@@ -16,7 +16,9 @@ st.set_page_config(
 )
 
 st.title("Clock-in / clock-out visuals")
-st.caption(f"FastAPI backend: `{API_BASE}` · refresh to pull latest button / RFID-sim events")
+st.caption(
+    f"FastAPI backend: `{API_BASE}` · MatrixPortal S3 UP=in / DOWN=out · refresh for latest events"
+)
 
 
 def api_get(path: str):

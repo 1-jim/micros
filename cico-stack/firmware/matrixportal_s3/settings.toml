@@ -1,0 +1,19 @@
+# Copy to the CIRCUITPY drive root (Thonny: Save as → CircuitPython device).
+# Do not commit real passwords.
+
+CIRCUITPY_WIFI_SSID = "YOUR_SSID"
+CIRCUITPY_WIFI_PASSWORD = "YOUR_PASSWORD"
+
+# LAN IP of the machine running docker compose (API published on host :8000).
+# Do NOT use 127.0.0.1 — that is the MatrixPortal itself.
+CICO_API_BASE = "http://192.168.1.10:8000"
+
+CICO_SITE_ID = "UK-LON"
+CICO_TERMINAL_ID = "TERM-LON-MPS3"
+CICO_WORKER_ID = "W-100"
+CICO_WORKER_NAME = "Aisha Khan"
+CICO_NFC_UID = "04A1B2C3D4E5F6"
+
+# Built-in MatrixPortal S3 buttons: UP = clock-in, DOWN = clock-out
+CICO_BTN_IN = "BUTTON_UP"
+CICO_BTN_OUT = "BUTTON_DOWN"
