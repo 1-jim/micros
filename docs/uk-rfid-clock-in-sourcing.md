@@ -66,6 +66,25 @@ Stay on the working RFID2 path. You already have M–M and F–F Dupont packs, s
 **Indicative total (lean cart):** ~£10–£20  
 **Indicative total (with 10-pack fobs):** ~£20–£30
 
+### NFC stickers (adhesive worker IDs)
+
+Pi Hut’s Adafruit NTAG203 sticker is **sold out**. Use specialist UK NFC shops for volume stickers — best for badge backs, phone cases (non-metal), lanyard cards, and “worker station” labels.
+
+| Item | Chip | Price | Stock | Link | Surface / notes |
+| --- | --- | ---: | --- | --- | --- |
+| 25 mm clear wet-inlay sticker | NTAG213 | **£0.24** each | **~42,096 UK** | [ZipNFC](https://zipnfc.com/25mm-nfc-sticker-clear-wet-inlay-pet-ntag213.html) | Best cheap multi-worker sticker; thin PET; **not for metal** |
+| 25 mm white PVC “circus” sticker | NTAG215 | **£0.36** each | **~2,923 UK** | [ZipNFC](https://zipnfc.com/nfc-sticker-25mm-circus-white-pvc-front-ntag215.html) | Tougher PVC face; longer memory; **not for metal** |
+| Anti-metal 30 mm round sticker | NTAG213 | **£0.54** each | **~6,889 UK** | [ZipNFC](https://zipnfc.com/nfc-sticker-anti-metal-ntag213-white-pvc-30mm-round.html) | Ferrite backing — OK on metal desks / laptop lids |
+| Anti-metal 25×38 mm sticker | NTAG213 | **£0.49** each | **~8,292 UK** | [ZipNFC](https://zipnfc.com/nfc-sticker-anti-metal-ntag213-rectangle-white-pvc.html) | Rectangular; on-metal |
+| Anti-metal 18 mm round | NTAG213 | **£0.54** each | **~3,357 UK** | [ZipNFC](https://zipnfc.com/nfc-sticker-anti-metal-ntag213-18mm-round-white-pvc.html) | Small; shorter range on metal |
+| Anti-metal 35 mm square | NTAG213 | **£0.54** each | **~3,870 UK** | [ZipNFC](https://zipnfc.com/35mm-square-nfc-sticker-anti-metal-nxp-ntag213.html) | Larger antenna on metal |
+| 10× NTAG215 25 mm black stickers | NTAG215 | **£7.99** / 10 | **In stock** | [PAC Supplies](https://pacsupplies.co.uk/10-x-ntag-215-25mm-black-stickers-AMIBO-amibo-powersave-rfid-nfc) | Handy 10-pack (~£0.80 each) |
+| 25× NTAG215 anti-metal stickers | NTAG215 | **£19.99** / 25 | **In stock** | [PAC Supplies](https://pacsupplies.co.uk/25-x-ntag-anti-metal-215-stickers-25mm-nfc-phone-nxp-rfid-ntag-215-ntag215) | Bulk on-metal (~£0.80 each) |
+| 100× NTAG215 25 mm stickers | NTAG215 | **£49.99** / 100 | **In stock** | [PAC Supplies](https://pacsupplies.co.uk/100-x-ntag-215-stickers-25mm-nfc-stickers-distributor-13.56mhz-payment) | Only if you need large fleet (~£0.50 each) |
+| Adafruit NTAG203 sticker | NTAG203 | £2.90 | **Sold out** | [The Pi Hut](https://thepihut.com/products/13-56mhz-rfid-nfc-sticker-ntag203-tag) | Skip this cycle |
+
+**Sticker tip:** for clock-in worker IDs, buy **10× clear NTAG213 (£2.40)** or **PAC 10× black NTAG215 (£7.99)**. Use anti-metal variants only if sticking to metal trays, badge clips, or laptop lids.
+
 ### Wiring / compatibility notes
 
 - RFID2 already ships with an HY2.0-4P cable. Use **Grove2Dupont female Dupont ends** onto ESP32 / Pico male pins (or male Dupont into female headers / breadboard).
@@ -75,44 +94,38 @@ Stay on the working RFID2 path. You already have M–M and F–F Dupont packs, s
 
 ---
 
-## Option B — Ultra-Low-Cost Spare / Backup Reader Kit
+## Option B — Readers (spare / backup / alternate)
 
-Primary recommendation: buy a **second M5Stack RFID2**—same I2C address, same cable, zero new libraries. Low-cost RC522 kits exist but almost always need soldering headers.
+Primary recommendation: buy a **second M5Stack RFID2**—same I2C address, same cable, zero new libraries. Expand with PN532 / USB desktop readers if you want a second protocol path or PC-side tag tooling.
 
-### Preferred solderless spare
+### Reader comparison (verified UK)
 
-| Item | Retailer | Price | Stock | Link | Notes |
-| --- | --- | ---: | --- | --- | --- |
-| M5Stack RFID Unit 2 (WS1850S) | The Pi Hut | £4.50 | **In stock** | [Product](https://thepihut.com/products/m5stack-rfid-unit-2-ws1850s) | Includes HY2.0-4P cable. Drop-in spare for existing firmware (`0x28`). Fully plug-and-play. |
+| Path | Item | Price | Stock | Solderless? | Fits your stack | Link |
+| --- | --- | ---: | --- | --- | --- | --- |
+| **B1 preferred** | M5Stack RFID Unit 2 (WS1850S) | £4.50 | **In stock** | **Yes** (HY2.0) | Drop-in ESP32 / MatrixPortal I2C `0x28` | [Pi Hut](https://thepihut.com/products/m5stack-rfid-unit-2-ws1850s) |
+| **B2** | Gravity UART & I2C NFC (PN532) | £27.40 | **Only 4 left** | **Yes** (Gravity PH2.0) | ESP32 I2C `0x48`; longer antenna; new driver | [Pi Hut](https://thepihut.com/products/gravity-uart-i2c-nfc-module) |
+| **B3** | Waveshare PN532 NFC HAT | £19.40 | **Only 5 left** | **Yes** on Pi 4 HAT | Uses your Pi 4; breakout pins for MCU experiments | [Pi Hut](https://thepihut.com/products/nfc-hat-for-raspberry-pi-pn532) |
+| **B4 USB desk** | ACR122U-style USB NFC reader | £20.79 | **In stock** (Amazon) | **Yes** (USB plug) | PC/laptop UID check & sticker encode — **not** ESP32 GPIO | [Amazon UK](https://www.amazon.co.uk/ACR122U-Reader-Writer-Software-Contactless/dp/B0BQC9NL64) |
+| **B5 cheapest** | RC522 kit + loose headers | £3.99 | **In stock** | **No** (solder headers) | SPI 3.3V only; includes card+fob | [Makers Hut](https://makers-hut.com/product/rfid-module-rc522-kits-s50-13-56-mhz-6cm-with-tags-spi-write-read-for-arduino/) |
+| **B5 alt** | RC522 kit, order soldered headers | £5.99 | Listed in stock | **Only if soldered option chosen** | Not 5V tolerant | [buyhere22](https://buyhere22.co.uk/product/rfid-rc522-rfid-kit-reader-writer-mfrc522-ic-card-keyfob-new-uk-stock-uk-seller) |
+| **B6 multipack** | 3× PN532 V3 kit | £15.99 | **In stock** | **Usually no** (bent pins) | Cheap PN532 volume; DIP for I2C/SPI/HSU | [Amazon Dorhea](https://www.amazon.co.uk/Module-Communication-Reader-Raspberry-Smartphone/dp/B0B3JBJ7JF) |
 
-### Solderless PN532 alternative (premium, plug cable)
+**Reader notes**
 
-| Item | Retailer | Price | Stock | Link | Notes |
-| --- | --- | ---: | --- | --- | --- |
-| Gravity: UART & I2C NFC Module (PN532) | The Pi Hut | £27.40 | **Only 4 left** | [Product](https://thepihut.com/products/gravity-uart-i2c-nfc-module) | Gravity PH2.0-4P cable included. Logic **0–3.3V**. I2C address `0x48` (not `0x28`). Needs different library/driver than RFID2. Longer PCB antenna. |
-
-### Pi-path solderless PN532 (uses your Pi 4)
-
-| Item | Retailer | Price | Stock | Link | Notes |
-| --- | --- | ---: | --- | --- | --- |
-| Waveshare NFC HAT for Raspberry Pi (PN532) | The Pi Hut | £19.40 | **Only 5 left** | [Product](https://thepihut.com/products/nfc-hat-for-raspberry-pi-pn532) | Stacks on Pi 4 40-pin header (solderless HAT). Also exposes breakout pins for STM32/Arduino-style wiring. Ships with 1× MIFARE Classic 1K card. Not a drop-in ESP32 HY2.0 unit. |
-
-### Low-cost RC522 / generic PN532 — soldering flags
-
-| Item | Retailer | Price | Stock | Link | Solderless? |
-| --- | --- | ---: | --- | --- | --- |
-| RFID RC522 kit (module + card + keyfob + loose headers) | Makers Hut (Cardiff) | £3.99 | **In stock** | [Product](https://makers-hut.com/product/rfid-module-rc522-kits-s50-13-56-mhz-6cm-with-tags-spi-write-read-for-arduino/) | **No** — includes breakaway straight/90° pins; headers typically need soldering. 3.3V only; SPI wiring. |
-| RC522 kit with optional soldered headers | buyhere22 (UK) | £5.99 | Listed in stock; choose header option at order | [Product](https://buyhere22.co.uk/product/rfid-rc522-rfid-kit-reader-writer-mfrc522-ic-card-keyfob-new-uk-stock-uk-seller) | **Only if you select “straight/right-angle soldered on”.** Loose-header variants need soldering. Not 5V tolerant. |
-| 3× PN532 V3 kit (+ cards/fobs + bent pins) | Amazon UK (DorheaEU) | £15.99 | **In stock** | [Product](https://www.amazon.co.uk/Module-Communication-Reader-Raspberry-Smartphone/dp/B0B3JBJ7JF) | **Headers usually need soldering** (12P bent male pins included). Mode DIP switches for I2C/SPI/HSU. SPI is 3.3V TTL; watch level notes for I2C/UART. |
+- **B1** is the only true firmware drop-in for your existing RFID2 code.
+- **B2/B3/B6** (PN532) read the same NTAG/MIFARE stickers/cards but need new libraries and different I2C addresses / SPI pins.
+- **B4 USB** is useful for registering worker stickers on a PC before deploying to the desk terminal; treat clone-kit listings carefully and prefer ISO14443 Type A UID read/write for attendance.
+- **B5/B6** break the solderless rule unless you explicitly order pre-soldered headers.
 
 ### Suggested Option B cart
 
 | Path | Items | Est. |
 | --- | --- | ---: |
 | **B1 — Best solderless spare** | 1× RFID2 | **£4.50** |
-| **B2 — Stronger PN532 on ESP32** | 1× Gravity PN532 (+ existing Grove/Dupont leads from A) | **£27.40** |
+| **B2 — Stronger PN532 on ESP32** | 1× Gravity PN532 | **£27.40** |
 | **B3 — Pi 4 backup reader** | 1× Waveshare PN532 HAT | **£19.40** |
-| **B4 — Cheapest (soldering)** | 1× Makers Hut RC522 kit | **£3.99** (flagged) |
+| **B4 — PC sticker tooling** | 1× ACR122U USB | **£20.79** |
+| **B5 — Cheapest (soldering)** | 1× Makers Hut RC522 kit | **£3.99** (flagged) |
 
 ---
 
@@ -147,6 +160,61 @@ You already have three display paths — **buy nothing for display** unless you 
 
 ---
 
+## Overall budget (new spend only)
+
+Prices below are item totals from live pages; **exclude UK shipping** (Pi Hut / ZipNFC / PAC / Amazon add delivery). You already own MCUs, displays, PIR, and Dupont wire.
+
+### Budget tiers
+
+| Tier | What’s in the basket | Est. hardware | When to choose |
+| --- | --- | ---: | --- |
+| **Lean (~£7–12)** | Grove2Dupont £4.10 + 10× ZipNFC clear NTAG213 stickers £2.40 (+ optional 2× fobs ~£1) | **~£6.50–£12** | Minimum to multi-worker-test with stickers on existing RFID2 + MatrixPortal/8×32 |
+| **Recommended (~£20–30)** | Lean + spare RFID2 £4.50 + PAC 10× NTAG215 stickers **or** 10× keyfobs £7.99–£9.99 + 2× cards ~£4 | **~£20–£30** | Hot-swap reader + mix of stickers/fobs/cards for 8–12 “workers” |
+| **Expanded solderless (~£45–60)** | Recommended + Waveshare PN532 HAT £19.40 **or** ACR122U USB £20.79 | **~£45–£55** | Second reader path (Pi or PC) for validation / sticker encoding |
+| **Premium dual-MCU (~£55–75)** | Recommended + Gravity PN532 £27.40 (instead of/in addition to HAT) | **~£55–£75** | Stronger ESP32 PN532 antenna + keep RFID2 as primary |
+| **Avoid unless soldering OK** | RC522 £3.99 or 3× PN532 Amazon £15.99 | +£4–£16 | Only if you accept header soldering |
+
+### Example baskets (copy-ready)
+
+**Lean — sticker-first**
+
+| Qty | Item | £ |
+| ---: | --- | ---: |
+| 1 | Grove2Dupont 20 cm (5 pairs) | 4.10 |
+| 10 | ZipNFC 25 mm clear NTAG213 stickers | 2.40 |
+| | **Subtotal** | **6.50** |
+
+**Recommended — spare reader + mixed credentials**
+
+| Qty | Item | £ |
+| ---: | --- | ---: |
+| 1 | Grove2Dupont | 4.10 |
+| 1 | M5Stack RFID2 spare | 4.50 |
+| 10 | ZipNFC clear NTAG213 stickers | 2.40 |
+| 5 | ZipNFC NTAG213 pear fobs | 2.70 |
+| 2 | KSEC NTAG215 cards | 3.98 |
+| | **Subtotal** | **17.68** |
+| alt | Swap stickers/fobs for PAC 10× NTAG215 stickers (£7.99) or 10× fobs (£9.99) | ~£20–£25 |
+
+**Expanded — add PC or Pi reader**
+
+| Add-on | £ | Role |
+| --- | ---: | --- |
+| Waveshare PN532 HAT (Pi 4) | 19.40 | Second embedded reader |
+| ACR122U USB | 20.79 | Encode/verify stickers on a PC |
+| Gravity PN532 | 27.40 | Solderless ESP32 PN532 with longer coil |
+
+### What you do **not** need to buy for budget
+
+| Already owned | Saves |
+| --- | --- |
+| MatrixPortal S3 + 64×64 RGB | Skips £20–£80 display spend |
+| 8×32 LED matrix | Skips OLED / small display |
+| Pico H + buttons + jumpers | Skips breadboard UI kit |
+| Existing RFID2 + ESP32 + NTAG203 | Core reader already paid for |
+
+---
+
 ## Out of stock / skip (checked Dec 5, 2026)
 
 Do not rely on these for this order cycle:
@@ -154,7 +222,7 @@ Do not rely on these for this order cycle:
 | Item | Retailer | Status |
 | --- | --- | --- |
 | NTAG213 sewable button | The Pi Hut | Sold out |
-| NTAG203 sticker | The Pi Hut | Sold out |
+| NTAG203 sticker | The Pi Hut | Sold out — use ZipNFC/PAC stickers instead |
 | M5Stack 13.56 MHz RFID Cards (5-pack) | The Pi Hut | Out of stock |
 | Adafruit PN532 breakout v1.6 | The Pi Hut / Pimoroni | Sold out / out of stock |
 | Grove NFC (PN532) | The Pi Hut | Out of stock |
@@ -165,10 +233,10 @@ Do not rely on these for this order cycle:
 
 ## Recommended purchase path
 
-1. **Start with Option A** — Grove2Dupont + multi-worker NTAG203/213/215 fobs/cards (you already have Dupont jumpers).
-2. **Wire RFID2 into a display path you already own** — MatrixPortal S3 + 64×64 for colour status, or 8×32 strip / Pico button mock for a quieter desk unit.
-3. **Add Option B1** (£4.50 spare RFID2) only if you want a hot-swap reader.
-4. Skip OLED unless you want a fourth UI. Skip RC522/PN532 pin kits unless you accept soldering or order pre-soldered headers.
+1. **Lean first** — Grove2Dupont + 10× NTAG213 stickers (~£6.50) to prove multi-worker clock-in on existing RFID2 + your displays.
+2. **Recommended** — add spare RFID2 + a few fobs/cards (~£18–£25 total) if the lean path works.
+3. **Expanded** — add ACR122U (PC sticker tooling) or Pi PN532 HAT only if you need a second reader path.
+4. Skip OLED and soldered RC522/PN532 kits unless those constraints change.
 
 ### Quick compatibility matrix
 
@@ -183,7 +251,10 @@ Do not rely on these for this order cycle:
 | Gravity PN532 | Yes (0–3.3V logic) | Yes (Gravity cable) | No (`0x48`) | Module |
 | Waveshare PN532 HAT | Better on Pi 4 | HAT on Pi | No | HAT |
 | RC522 kits | Yes (3.3V only) | Usually **no** | No (SPI) | PCB |
-| NTAG203/213/215 tags | N/A (passive) | N/A | Yes (UID read) | Card/fob |
+| ACR122U USB | N/A (PC USB) | Yes (USB) | No (PC tool) | Desktop |
+| NTAG203/213/215 fobs/cards | N/A (passive) | N/A | Yes (UID read) | Card/fob |
+| NTAG213/215 stickers | N/A (passive) | N/A | Yes (UID read) | Adhesive |
+| Anti-metal NTAG stickers | N/A | N/A | Yes on metal surfaces | Adhesive |
 | Optional SSD1306 OLED | Yes | Yes | N/A (`0x3C`) | Display |
 
 ---
