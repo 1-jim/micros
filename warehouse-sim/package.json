@@ -1,0 +1,20 @@
+{
+  "name": "warehouse-sim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-site WMS + RFID clock-in software simulator with task board and observability",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.2"
+  }
+}
